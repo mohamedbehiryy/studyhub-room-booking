@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{% if free_search %}Find a free room{% else %}Find a room{% endif %}{% endblock %}
+{% block breadcrumb %}Room booking{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <h1>{% if free_search %}Find a free room{% else %}Find a room{% endif %}</h1>
+  <p>{% if free_search %}Choose when you need a room. Times are shown in Berlin local time.{% else %}Search bookable rooms by name or building.{% endif %}</p>
+</header>
+<nav aria-label="Room search options">
+  <a class="button button-secondary" href="{% url 'bookings:index' %}">All bookable rooms</a>
+  <a class="button button-secondary" href="{% url 'bookings:free' %}">Find a free room</a>
+</nav>
+<section class="card" aria-label="Search rooms">
+  <form method="get" action="{% if free_search %}{% url 'bookings:free' %}{% else %}{% url 'bookings:index' %}{% endif %}">
+    {% include 'components/form_fields.html' %}
+    <button class="button button-primary" type="submit" name="search" value="1">Search</button>
+  </form>
+</section>
+{% if integration_error %}
+  <div class="alert" role="status">Room search is temporarily unavailable. Please try again later.</div>
+{% elif rooms is not None %}
+  <section aria-labelledby="results-heading">
+    <h2 id="results-heading">{{ rooms|length }} room{{ rooms|length|pluralize }} found</h2>
+    {% for room in rooms %}
+      <article class="card">
+        <h3>{{ room.name }}</h3>
+        <p>Building {{ room.building }} · Capacity {{ room.capacity }}</p>
+      </article>
+    {% empty %}
+      <p>No rooms match your search. Try another name, building{% if free_search %} or time{% endif %}.</p>
+    {% endfor %}
+  </section>
+{% endif %}
+{% endblock %}

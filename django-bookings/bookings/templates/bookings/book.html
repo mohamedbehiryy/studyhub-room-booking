@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Book a room{% endblock %}
+{% block breadcrumb %}Room booking{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <h1>Book a room</h1>
+  <p>Book a free room for up to 2 hours. Times are in Berlin local time.</p>
+</header>
+<nav aria-label="Room booking options">
+  <a class="button button-secondary" href="{% url 'bookings:index' %}">Find a room</a>
+  <a class="button button-secondary" href="{% url 'bookings:free' %}">Find a free room</a>
+</nav>
+{% if unavailable %}
+  <div class="alert" role="status">Booking is temporarily unavailable. Nothing was booked. Please try again later.</div>
+{% endif %}
+<section class="card" aria-label="Booking form">
+  <form method="post" action="{% url 'bookings:book' %}">
+    {% csrf_token %}
+    {% include 'components/form_fields.html' %}
+    <button class="button button-primary" type="submit">Book room</button>
+  </form>
+</section>
+{% endblock %}

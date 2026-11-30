@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% block title %}My bookings{% endblock %}
+{% block breadcrumb %}Room booking{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <h1>My bookings</h1>
+  <p>Your active upcoming room reservations. Times are shown in Berlin local time.</p>
+</header>
+<nav aria-label="Room booking options">
+  <a class="button button-secondary" href="{% url 'bookings:index' %}">All bookable rooms</a>
+  <a class="button button-secondary" href="{% url 'bookings:free' %}">Find a free room</a>
+  <a class="button button-secondary" href="{% url 'bookings:my_bookings' %}">My bookings</a>
+</nav>
+{% if integration_error %}
+  <div class="alert" role="status">Bookings are temporarily unavailable. Please try again later.</div>
+{% elif bookings is not None %}
+  <section aria-labelledby="upcoming-bookings-heading">
+    <h2 id="upcoming-bookings-heading">{{ bookings|length }} upcoming booking{{ bookings|length|pluralize }}</h2>
+    {% timezone "Europe/Berlin" %}
+      {% for booking in bookings %}
+        <article class="card">
+          <h3>{{ booking.room.room_name }} ({{ booking.room.room_id }})</h3>
+          <p>Building {{ booking.room.building }} · {{ booking.start|date:"Y-m-d H:i" }} – {{ booking.end|date:"H:i" }} CET/CEST</p>
+          {% if booking.title %}<p>{{ booking.title }}</p>{% endif %}
+          <form method="post" action="{% url 'bookings:cancel' booking.id %}">
+            {% csrf_token %}
+            <button class="button button-secondary" type="submit">Cancel booking</button>
+          </form>
+        </article>
+      {% empty %}
+        <p>You have no upcoming bookings.</p>
+      {% endfor %}
+    {% endtimezone %}
+  </section>
+{% endif %}
+{% endblock %}

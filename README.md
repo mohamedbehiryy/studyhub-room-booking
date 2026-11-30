@@ -1,7 +1,7 @@
 # StudyHub – Room Booking (Team 1)
 
 Room booking module for **StudyHub**, a study platform built by six student teams.
-This repository is Team 1's prototype: a FastAPI service where students can
+The repository root is Team 1's prototype: a FastAPI service where students can
 search rooms, filter them, book a room, and cancel their bookings, with a
 conflict check that stops double bookings and bookings during blocked times.
 
@@ -96,11 +96,14 @@ app/
 data/fake/           fake rooms, bookings, blocked times, users
 docs/requirements.md requirements R0–R14 with acceptance criteria
 tests/               pytest suite
+django-bookings/     Team 1's app from the shared Django project (see its README)
 ```
 
 ## Project history
 
 The team first built this FastAPI prototype (198 tests). The six teams then
 agreed on one shared Django application for StudyHub, and I moved the booking
-conflict check into it, with 25 tests. That code lives in the shared course
-repository, which isn't public.
+conflict check into it, with 25 tests. Team 1's Django app from that shared
+project is in [`django-bookings/`](django-bookings/) (189 tests, all passing
+in the shared project on 28 Nov 2026). It depends
+on other teams' apps, which aren't included, so it doesn't run on its own.
