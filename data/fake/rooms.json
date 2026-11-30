@@ -1,0 +1,12 @@
+[
+  {"id": "r-1", "name": "A 008", "building": "A", "capacity": 30, "equipment": ["projector", "whiteboard"], "bookable": true},
+  {"id": "r-2", "name": "A 101", "building": "A", "capacity": 12, "equipment": ["whiteboard"], "bookable": true},
+  {"id": "r-3", "name": "A 215", "building": "A", "capacity": 60, "equipment": ["projector", "microphone", "whiteboard"], "bookable": true},
+  {"id": "r-4", "name": "B 003", "building": "B", "capacity": 20, "equipment": ["projector"], "bookable": true},
+  {"id": "r-5", "name": "B 110", "building": "B", "capacity": 8, "equipment": [], "bookable": true},
+  {"id": "r-6", "name": "B 204", "building": "B", "capacity": 40, "equipment": ["projector", "whiteboard", "computers"], "bookable": true},
+  {"id": "r-7", "name": "C 001", "building": "C", "capacity": 100, "equipment": ["projector", "microphone"], "bookable": true},
+  {"id": "r-8", "name": "C 120", "building": "C", "capacity": 16, "equipment": ["whiteboard", "video-conference"], "bookable": true},
+  {"id": "r-9", "name": "D 010", "building": "D", "capacity": 25, "equipment": ["computers", "projector"], "bookable": true},
+  {"id": "r-10", "name": "D 022", "building": "D", "capacity": 6, "equipment": [], "bookable": false}
+]

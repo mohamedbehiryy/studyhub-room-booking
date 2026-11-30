@@ -1,0 +1,8 @@
+[
+  {"id": "b-1", "room_id": "r-1", "user_id": "u-1", "start": "2026-11-16T10:00:00", "end": "2026-11-16T12:00:00", "status": "active", "title": "Study group"},
+  {"id": "b-2", "room_id": "r-1", "user_id": "u-2", "start": "2026-11-16T12:00:00", "end": "2026-11-16T14:00:00", "status": "active", "title": "Project meeting"},
+  {"id": "b-3", "room_id": "r-3", "user_id": "u-1", "start": "2026-11-17T09:00:00", "end": "2026-11-17T11:00:00", "status": "active", "title": "Presentation practice"},
+  {"id": "b-4", "room_id": "r-4", "user_id": "u-2", "start": "2026-11-18T14:00:00", "end": "2026-11-18T16:00:00", "status": "cancelled", "title": "Exam revision"},
+  {"id": "b-5", "room_id": "r-2", "user_id": "u-1", "start": "2026-10-28T10:00:00", "end": "2026-10-28T12:00:00", "status": "active", "title": "Team sync"},
+  {"id": "b-6", "room_id": "r-6", "user_id": "u-3", "start": "2026-11-19T08:00:00", "end": "2026-11-19T10:00:00", "status": "active", "title": "Lecture preparation"}
+]
